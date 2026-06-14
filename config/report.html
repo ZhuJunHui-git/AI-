@@ -1,0 +1,1381 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+
+<title>AI自动化测试报告</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:30px;
+    font-family:"Microsoft YaHei";
+    background:#f5f7fb;
+}
+
+.header{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+
+.title{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.time{
+    color:#666;
+    margin-top:10px;
+}
+
+.summary{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+.summary-card{
+    flex:1;
+    background:#fafafa;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.summary-value{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.pass-color{
+    color:#52c41a;
+}
+
+.fail-color{
+    color:#ff4d4f;
+}
+
+.progress-container{
+    margin-top:20px;
+}
+
+.progress{
+    width:100%;
+    height:30px;
+    background:#e8e8e8;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#1677ff;
+    color:white;
+    text-align:center;
+    line-height:30px;
+    transition:0.5s;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    margin-bottom:20px;
+    padding:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+
+.keyword{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.pass{
+    color:#52c41a;
+    font-weight:bold;
+}
+
+.fail{
+    color:#ff4d4f;
+    font-weight:bold;
+}
+
+.detail-btn{
+    margin-top:10px;
+    border:none;
+    background:#1677ff;
+    color:white;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.detail-content{
+    display:none;
+    margin-top:15px;
+}
+
+.tag{
+    display:inline-block;
+    background:#f0f2f5;
+    margin:4px;
+    padding:4px 10px;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.preview{
+    width:350px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.preview:hover{
+    transform:scale(1.03);
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+}
+
+.modal img{
+    max-width:90%;
+    max-height:90%;
+    display:block;
+    margin:auto;
+    margin-top:2%;
+}
+
+.close{
+    position:absolute;
+    right:30px;
+    top:20px;
+    font-size:40px;
+    color:white;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="title">
+🚀 AI自动化测试报告
+</div>
+
+<div class="time">
+生成时间：2026-06-13 18:28:56.618546
+</div>
+
+<div class="summary">
+
+<div class="summary-card">
+<div>总用例</div>
+<div class="summary-value">5</div>
+</div>
+
+<div class="summary-card">
+<div>通过</div>
+<div class="summary-value pass-color">
+5
+</div>
+</div>
+
+<div class="summary-card">
+<div>失败</div>
+<div class="summary-value fail-color">
+0
+</div>
+</div>
+
+</div>
+
+<div class="progress-container">
+
+<h3>测试进度</h3>
+
+<div class="progress">
+<div
+id="progressBar"
+class="progress-bar">
+100%
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="keyword">
+🔍 口红试色
+</div>
+
+<p class="pass">
+PASS
+口红试色
+</p>
+
+<button
+class="detail-btn"
+onclick="toggleDetail('detail_0')">
+
+查看详情
+
+</button>
+
+<div
+id="detail_0"
+class="detail-content">
+
+<h4>OCR识别结果</h4>
+
+<span class="tag">
+口红试色
+</span>
+
+<span class="tag">
+α搜索
+</span>
+
+<span class="tag">
+?
+</span>
+
+<span class="tag">
+☆
+</span>
+
+<span class="tag">
+99+④
+</span>
+
+<span class="tag">
+一□×
+</span>
+
+<span class="tag">
+充钻石
+</span>
+
+<span class="tag">
+壁纸
+</span>
+
+<span class="tag">
+通知
+</span>
+
+<span class="tag">
+私信
+</span>
+
+<span class="tag">
+投稿
+</span>
+
+<span class="tag">
+综合
+</span>
+
+<span class="tag">
+视频
+</span>
+
+<span class="tag">
+用户
+</span>
+
+<span class="tag">
+直播
+</span>
+
+<span class="tag">
+多列
+</span>
+
+<span class="tag">
+单列
+</span>
+
+<span class="tag">
+筛选?
+</span>
+
+<span class="tag">
+全部
+</span>
+
+<span class="tag">
+博主
+</span>
+
+<span class="tag">
+小程序
+</span>
+
+<span class="tag">
+图片
+</span>
+
+<span class="tag">
+特效
+</span>
+
+<span class="tag">
+视频
+</span>
+
+<span class="tag">
+无美颜滤镜
+</span>
+
+<span class="tag">
+合集
+</span>
+
+<span class="tag">
+真实测评
+</span>
+
+<span class="tag">
+沉浸式
+</span>
+
+<span class="tag">
+测试特效
+</span>
+
+<span class="tag">
+软件
+</span>
+
+<span class="tag">
+裸色
+</span>
+
+<span class="tag">
+大牌
+</span>
+
+<span class="tag">
+为你找到以下结果，问问AI智能总结内容（s问问AI
+</span>
+
+<span class="tag">
+红
+</span>
+
+<span class="tag">
+淡颜天菜
+</span>
+
+<span class="tag">
+分
+</span>
+
+<span class="tag">
+享
+</span>
+
+<span class="tag">
+大牌口红
+</span>
+
+<span class="tag">
+00:31
+</span>
+
+<span class="tag">
+1125
+</span>
+
+<span class="tag">
+02:47
+</span>
+
+<span class="tag">
+02:42
+</span>
+
+<span class="tag">
+坚持真实口红试色|妈生感气血灰粉#
+</span>
+
+<span class="tag">
+美晕！卡姐雾吻3.0。。美女氛围简直要
+</span>
+
+<span class="tag">
+大牌色系拿捏淡颜美！年度自用口红分
+</span>
+
+<span class="tag">
+asmr|花知晓唇冻沉浸式试色#助眠
+</span>
+
+<span class="tag">
+淡人低饱和口红分享一些用一辈子都不
+</span>
+
+<span class="tag">
+口红种草#口红#口红推荐#日常口红·
+</span>
+
+<span class="tag">
+溢出来了#我的口红日记#没事儿也化
+</span>
+
+<span class="tag">
+享来啦～#口红分享#口红推荐
+</span>
+
+<h4>搜索结果截图</h4>
+
+<img
+class="preview"
+src="/screenshots/history/result_20260613_182827.png"
+onclick="showImage(this.src)"
+>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="keyword">
+🔍 洗衣凝珠
+</div>
+
+<p class="pass">
+PASS
+洗衣凝珠
+</p>
+
+<button
+class="detail-btn"
+onclick="toggleDetail('detail_1')">
+
+查看详情
+
+</button>
+
+<div
+id="detail_1"
+class="detail-content">
+
+<h4>OCR识别结果</h4>
+
+<span class="tag">
+洗衣凝珠
+</span>
+
+<span class="tag">
+α搜索
+</span>
+
+<span class="tag">
+?
+</span>
+
+<span class="tag">
+☆
+</span>
+
+<span class="tag">
+99+④
+</span>
+
+<span class="tag">
+一□×
+</span>
+
+<span class="tag">
+充钻石
+</span>
+
+<span class="tag">
+壁纸
+</span>
+
+<span class="tag">
+通知
+</span>
+
+<span class="tag">
+综合
+</span>
+
+<span class="tag">
+视频
+</span>
+
+<span class="tag">
+用户
+</span>
+
+<span class="tag">
+直播
+</span>
+
+<span class="tag">
+多列
+</span>
+
+<span class="tag">
+石单列
+</span>
+
+<span class="tag">
+筛选
+</span>
+
+<span class="tag">
+威露士
+</span>
+
+<span class="tag">
+留香珠
+</span>
+
+<span class="tag">
+准荐
+</span>
+
+<span class="tag">
+使用方法
+</span>
+
+<span class="tag">
+妈妈壹选
+</span>
+
+<span class="tag">
+立白
+</span>
+
+<span class="tag">
+香味持久
+</span>
+
+<span class="tag">
+活力28
+</span>
+
+<span class="tag">
+奶香味
+</span>
+
+<span class="tag">
+问问AI
+</span>
+
+<span class="tag">
+闭眼入
+</span>
+
+<span class="tag">
+有钱入
+</span>
+
+<span class="tag">
+清洁成分和洗衣液
+</span>
+
+<span class="tag">
+优秀入
+</span>
+
+<span class="tag">
+164
+</span>
+
+<span class="tag">
+靠谱入
+</span>
+
+<span class="tag">
+为什么洗衣凝珠能卖这么贵？#燃起来
+</span>
+
+<span class="tag">
+了大国重器#青年创作者成长计划#零
+</span>
+
+<span class="tag">
+可以入
+</span>
+
+<span class="tag">
+@明清商业说·4月1日
+</span>
+
+<span class="tag">
+新手入
+</span>
+
+<span class="tag">
+00:16
+</span>
+
+<span class="tag">
+01:47
+</span>
+
+<span class="tag">
+#洗衣凝珠#网红洗衣凝珠#衣物留香珠
+</span>
+
+<span class="tag">
+又来洗衣服了#洗衣凝珠#洗衣凝珠推
+</span>
+
+<span class="tag">
+2026全网超全洗衣凝珠测评！#洗衣凝
+</span>
+
+<span class="tag">
+五月花新出的这个山茶花洗衣凝珠也太
+</span>
+
+<span class="tag">
+#好物推荐#源头好货
+</span>
+
+<span class="tag">
+荐#asmr#asmr助眠视频#asmr声
+</span>
+
+<span class="tag">
+珠#留香珠#洗衣液#洗衣凝珠推荐#清
+</span>
+
+<span class="tag">
+好闻了吧，关键十来块钱就能到手两···
+</span>
+
+<span class="tag">
+@凝珠源头工厂·2025年8月4日
+</span>
+
+<span class="tag">
+@桑德拉·2025年4月2日
+</span>
+
+<span class="tag">
+@小胡兰·2月27日
+</span>
+
+<h4>搜索结果截图</h4>
+
+<img
+class="preview"
+src="/screenshots/history/result_20260613_182834.png"
+onclick="showImage(this.src)"
+>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="keyword">
+🔍 面膜测评
+</div>
+
+<p class="pass">
+PASS
+面膜测评
+</p>
+
+<button
+class="detail-btn"
+onclick="toggleDetail('detail_2')">
+
+查看详情
+
+</button>
+
+<div
+id="detail_2"
+class="detail-content">
+
+<h4>OCR识别结果</h4>
+
+<span class="tag">
+面膜测评
+</span>
+
+<span class="tag">
+α搜索
+</span>
+
+<span class="tag">
+?
+</span>
+
+<span class="tag">
+☆
+</span>
+
+<span class="tag">
+D·
+</span>
+
+<span class="tag">
+?
+</span>
+
+<span class="tag">
+一□×
+</span>
+
+<span class="tag">
+充钻石
+</span>
+
+<span class="tag">
+壁纸
+</span>
+
+<span class="tag">
+综合
+</span>
+
+<span class="tag">
+视频
+</span>
+
+<span class="tag">
+用户
+</span>
+
+<span class="tag">
+直播
+</span>
+
+<span class="tag">
+多列
+</span>
+
+<span class="tag">
+石单列
+</span>
+
+<span class="tag">
+筛选?
+</span>
+
+<span class="tag">
+全部
+</span>
+
+<span class="tag">
+真实测评
+</span>
+
+<span class="tag">
+红黑榜
+</span>
+
+<span class="tag">
+博主
+</span>
+
+<span class="tag">
+学生党
+</span>
+
+<span class="tag">
+老爸评测
+</span>
+
+<span class="tag">
+红榜
+</span>
+
+<span class="tag">
+学生平价
+</span>
+
+<span class="tag">
+图文
+</span>
+
+<span class="tag">
+珀莱雅
+</span>
+
+<span class="tag">
+AI为你生成回答
+</span>
+
+<span class="tag">
+面膜测评
+</span>
+
+<span class="tag">
+2026年面膜市场进入“功效内卷”，消费者更看重可量化效果、成分安全和性价比，以下结合第三方检测+真人盲测，按肤质/需求分梯队测评，附选购指南：
+</span>
+
+<span class="tag">
+、分肤质高口碑面膜（附实测数据）
+</span>
+
+<span class="tag">
+1.干皮：保湿锁水
+</span>
+
+<span class="tag">
+·meonov玻尿酸面膜：三重玻尿酸+泛醇，敷后含水+65%，膜布薄透，秋冬需叠面霜；
+</span>
+
+<span class="tag">
+·花舍里玫瑰面膜：玫瑰精油+神经酰胺，锁水4h，干皮妆前急救不卡粉;
+</span>
+
+<span class="tag">
+·Sisley黑玫瑰面膜：高端款，玫瑰精粹+玻尿酸，熬夜后光泽感强，缺点贵。
+</span>
+
+<span class="tag">
+2.油皮/混油皮：控油修护
+</span>
+
+<span class="tag">
+展开查看更多
+</span>
+
+<span class="tag">
+12h（油脂-80%）+烟酰胺提亮，单次0.65元，祛痘淡印
+</span>
+
+<span class="tag">
++面膜测评老爸评测红榜
+</span>
+
+<span class="tag">
++医美面膜推荐
+</span>
+
+<span class="tag">
+2026年面膜新品有哪些？
+</span>
+
+<span class="tag">
+24款
+</span>
+
+<span class="tag">
+面膜必吃榜
+</span>
+
+<span class="tag">
+一人一个
+</span>
+
+<span class="tag">
+42:21
+</span>
+
+<span class="tag">
+百五十款面膜快
+</span>
+
+<span class="tag">
+【150款面膜大盘点】全上脸实拍分类
+</span>
+
+<span class="tag">
+锐评男士2026年网红热门面膜#面膜#
+</span>
+
+<span class="tag">
+面膜测评
+</span>
+
+<span class="tag">
+测评！爱用+雷品#面膜#面膜推荐#
+</span>
+
+<span class="tag">
+大测评
+</span>
+
+<h4>搜索结果截图</h4>
+
+<img
+class="preview"
+src="/screenshots/history/result_20260613_182841.png"
+onclick="showImage(this.src)"
+>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="keyword">
+🔍 发型教程
+</div>
+
+<p class="pass">
+PASS
+发型教程
+</p>
+
+<button
+class="detail-btn"
+onclick="toggleDetail('detail_3')">
+
+查看详情
+
+</button>
+
+<div
+id="detail_3"
+class="detail-content">
+
+<h4>OCR识别结果</h4>
+
+<span class="tag">
+发型教程
+</span>
+
+<span class="tag">
+α搜索
+</span>
+
+<span class="tag">
+99+④
+</span>
+
+<span class="tag">
+☆一×
+</span>
+
+<span class="tag">
+充钻石
+</span>
+
+<span class="tag">
+通知
+</span>
+
+<span class="tag">
+私信
+</span>
+
+<span class="tag">
+综合
+</span>
+
+<span class="tag">
+视频
+</span>
+
+<span class="tag">
+用户
+</span>
+
+<span class="tag">
+直播
+</span>
+
+<span class="tag">
+多列
+</span>
+
+<span class="tag">
+单列
+</span>
+
+<span class="tag">
+筛选
+</span>
+
+<span class="tag">
+最州
+</span>
+
+<span class="tag">
+中短发
+</span>
+
+<span class="tag">
+方圆脸
+</span>
+
+<span class="tag">
+简单
+</span>
+
+<span class="tag">
+上学
+</span>
+
+<span class="tag">
+男生
+</span>
+
+<span class="tag">
+双马尾
+</span>
+
+<span class="tag">
+中长发
+</span>
+
+<span class="tag">
+短发
+</span>
+
+<span class="tag">
+麻花辫
+</span>
+
+<span class="tag">
+公主头
+</span>
+
+<span class="tag">
+儿童
+</span>
+
+<span class="tag">
+鱼头
+</span>
+
+<span class="tag">
+日系
+</span>
+
+<span class="tag">
+长发
+</span>
+
+<span class="tag">
+为你找到以下结果，问问AI智能总结内容&问问AI
+</span>
+
+<h4>搜索结果截图</h4>
+
+<img
+class="preview"
+src="/screenshots/history/result_20260613_182849.png"
+onclick="showImage(this.src)"
+>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="keyword">
+🔍 护肤技巧
+</div>
+
+<p class="pass">
+PASS
+护肤技巧
+</p>
+
+<button
+class="detail-btn"
+onclick="toggleDetail('detail_4')">
+
+查看详情
+
+</button>
+
+<div
+id="detail_4"
+class="detail-content">
+
+<h4>OCR识别结果</h4>
+
+<span class="tag">
+护肤技巧
+</span>
+
+<span class="tag">
+α搜索
+</span>
+
+<span class="tag">
+?
+</span>
+
+<span class="tag">
+☆
+</span>
+
+<span class="tag">
+99+田
+</span>
+
+<span class="tag">
+一□×
+</span>
+
+<span class="tag">
+充钻石
+</span>
+
+<span class="tag">
+壁纸
+</span>
+
+<span class="tag">
+通知
+</span>
+
+<span class="tag">
+综合
+</span>
+
+<span class="tag">
+视频
+</span>
+
+<span class="tag">
+用户
+</span>
+
+<span class="tag">
+直播
+</span>
+
+<span class="tag">
+多列
+</span>
+
+<span class="tag">
+石单列
+</span>
+
+<span class="tag">
+筛选
+</span>
+
+<span class="tag">
+全部
+</span>
+
+<span class="tag">
+中短发
+</span>
+
+<span class="tag">
+方圆脸
+</span>
+
+<span class="tag">
+简单
+</span>
+
+<span class="tag">
+中长发
+</span>
+
+<span class="tag">
+麻花鹑
+</span>
+
+<span class="tag">
+公主头
+</span>
+
+<span class="tag">
+日系
+</span>
+
+<span class="tag">
+长发
+</span>
+
+<span class="tag">
+型
+</span>
+
+<span class="tag">
+爆改三七侧背
+</span>
+
+<span class="tag">
+纹理三七分
+</span>
+
+<span class="tag">
+全头跟练版
+</span>
+
+<span class="tag">
+微分碎盖教学
+</span>
+
+<span class="tag">
+缪斯降临发型
+</span>
+
+<span class="tag">
+跟练12分15
+</span>
+
+<span class="tag">
+19.碎盖
+</span>
+
+<span class="tag">
+三七06:57
+</span>
+
+<span class="tag">
+12.9万
+</span>
+
+<span class="tag">
+04:51
+</span>
+
+<span class="tag">
+12.9万
+</span>
+
+<span class="tag">
+纹理37手法会了就不要再去发胶打底了
+</span>
+
+<span class="tag">
+新年发型必学的老实巴交款自然侧背#
+</span>
+
+<span class="tag">
+直男有自己的“xie”修之从头开始#帅
+</span>
+
+<span class="tag">
+无非就是蓬松加纹理，更重要的是美感
+</span>
+
+<span class="tag">
+超详细【发型合集】、尽可能【一镜到
+</span>
+
+<span class="tag">
+手法不会喷再多发胶都没用#男士发.
+</span>
+
+<span class="tag">
+三七侧背#男生发型教程#发型的重·
+</span>
+
+<span class="tag">
+哥#发型跟练#发型教程#夹板#蔡徐·
+</span>
+
+<span class="tag">
+的理解#发型教程#男生发型打理技巧.
+</span>
+
+<span class="tag">
+底】节奏放慢，废话打断，试图….
+</span>
+
+<span class="tag">
+@再来一根薯条！！
+</span>
+
+<span class="tag">
+·2025年11月26日
+</span>
+
+<span class="tag">
+@走之旁的遥·2月7日
+</span>
+
+<h4>搜索结果截图</h4>
+
+<img
+class="preview"
+src="/screenshots/history/result_20260613_182855.png"
+onclick="showImage(this.src)"
+>
+
+</div>
+</div>
+
+<div id="modal" class="modal">
+
+<span
+class="close"
+onclick="closeImage()">
+
+×
+
+</span>
+
+<img id="bigImage">
+
+</div>
+
+<script>
+
+function toggleDetail(id){
+
+    let div =
+        document.getElementById(id);
+
+    if(div.style.display==="block"){
+
+        div.style.display="none";
+
+    }else{
+
+        div.style.display="block";
+    }
+}
+
+function showImage(src){
+
+    document.getElementById(
+        "modal"
+    ).style.display="block";
+
+    document.getElementById(
+        "bigImage"
+    ).src=src;
+}
+
+function closeImage(){
+
+    document.getElementById(
+        "modal"
+    ).style.display="none";
+}
+
+</script>
+
+</body>
+
+</html>

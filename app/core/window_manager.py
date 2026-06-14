@@ -6,6 +6,7 @@ import win32gui
 import win32con
 from PIL import ImageGrab
 
+
 class WindowManager:
     def __init__(self, app_path=None, window_title="抖音"):
         """
@@ -40,13 +41,36 @@ class WindowManager:
         return None
 
     def activate_and_maximize(self):
-        """激活并最大化窗口"""
+        """最大化窗口"""
+
         if not self.hwnd:
             raise RuntimeError("窗口句柄未找到")
-        win32gui.ShowWindow(self.hwnd, win32con.SW_RESTORE)
-        win32gui.ShowWindow(self.hwnd, win32con.SW_MAXIMIZE)
-        win32gui.SetForegroundWindow(self.hwnd)
-        time.sleep(1)  # 等待渲染
+
+        try:
+
+            # 恢复窗口
+            win32gui.ShowWindow(
+                self.hwnd,
+                win32con.SW_RESTORE
+            )
+
+            time.sleep(0.5)
+
+            # 最大化
+            win32gui.ShowWindow(
+                self.hwnd,
+                win32con.SW_MAXIMIZE
+            )
+
+            time.sleep(1)
+
+            print("窗口最大化成功")
+
+        except Exception as e:
+
+            print(
+                f"窗口最大化失败:{e}"
+            )
 
     def screenshot(
         self,

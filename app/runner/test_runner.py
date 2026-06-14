@@ -1,5 +1,7 @@
 from app.locator.ocr_locator import OCRLocator
 from app.ai.ai_assert import AIAssert
+from app.report.html_report_generator import HTMLReportGenerator
+from app.utils.logger import logger
 
 class TestRunner:
 
@@ -11,7 +13,7 @@ class TestRunner:
 
     def run_case(self, keyword):
 
-        print(f"\n执行测试: {keyword}")
+        logger.info(f"\n执行测试: {keyword}")
 
         image_path = self.douyin.search_keyword(
             keyword
@@ -28,6 +30,13 @@ class TestRunner:
 
         return {
             "keyword": keyword,
-            "result": result
+            "result": result,
+            "ocr_texts": texts,
+            "ai_reason": result,
+            "screenshot": image_path
         }
 
+
+
+    html_report = HTMLReportGenerator()
+    html_report.generate()

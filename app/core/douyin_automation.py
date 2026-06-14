@@ -10,6 +10,7 @@ from paddleocr import PaddleOCR
 from app.core.cache_manager import CacheManager
 
 
+
 class DouyinAutomation:
     def __init__(self, app_path):
         """
